@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job-Loss Runway Calculator — brian.invests</title>
+  <meta name="description" content="Free job-loss runway calculator — see how many months your money lasts if your income stops, how far lean mode stretches it, and what it takes to reach your target." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">brian<span class="dot">.</span>invests</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../index.html#pillars">What I cover</a></li>
+        <li><a href="../index.html#tools">Free tools</a></li>
+        <li><a href="../index.html#wealth-os">Wealth OS</a></li>
+        <li><a href="../index.html#coaching">Coaching</a></li>
+        <li><a href="../index.html#community">Community</a></li>
+        <li><a href="../index.html#join">Join the list</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="tool-page">
+    <div class="container">
+      <a class="back-link" href="../index.html#tools">← Back to free tools</a>
+      <span class="eyebrow">Free tool</span>
+      <h1>Job-loss runway calculator</h1>
+      <p class="hero-lede">
+        If your paycheck stopped tomorrow, how long could you last? Your runway is the number of
+        months your money covers before you need new income. Work it out now, while it's a plan,
+        not a panic. Educational only, not personalized financial advice. Everything stays in your
+        browser; nothing is saved or sent anywhere.
+      </p>
+
+      <div class="tool-layout">
+        <form id="rw-form" autocomplete="off">
+          <div class="field-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="USD">USD — US dollar</option>
+              <option value="HKD">HKD — Hong Kong dollar</option>
+              <option value="SGD">SGD — Singapore dollar</option>
+              <option value="GBP">GBP — British pound</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="AUD">AUD — Australian dollar</option>
+              <option value="CAD">CAD — Canadian dollar</option>
+            </select>
+          </div>
+
+          <div class="fieldset-title">What you can draw on</div>
+
+          <div class="field-group">
+            <label for="cash">Cash &amp; savings</label>
+            <input type="number" id="cash" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">Bank accounts and emergency fund you can reach within a few days</p>
+          </div>
+
+          <div class="field-group">
+            <label for="severance">Severance or final pay still to come</label>
+            <input type="number" id="severance" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">After tax, if you know it. Leave at 0 if none</p>
+          </div>
+
+          <div class="field-group">
+            <label for="investments">Investments you'd be willing to sell</label>
+            <input type="number" id="investments" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">Taxable brokerage only. Leave out retirement accounts: early withdrawals often carry penalties</p>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="use-investments" />
+            <span>Count these investments in my runway <span class="muted">(off by default: selling in a downturn can lock in losses)</span></span>
+          </label>
+
+          <div class="fieldset-title">What you spend each month</div>
+
+          <div class="field-group">
+            <label for="essentials">Essentials</label>
+            <input type="number" id="essentials" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">Rent/mortgage, food, utilities, insurance, transport, minimum debt payments</p>
+          </div>
+
+          <div class="field-group">
+            <label for="extras">Everything else</label>
+            <input type="number" id="extras" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">Eating out, subscriptions, shopping, travel: the spending you could pause</p>
+          </div>
+
+          <div class="field-group">
+            <label for="oneoffs">Big one-off costs coming up</label>
+            <input type="number" id="oneoffs" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">School fees, a tax bill, a lease renewal: anything due in the next year</p>
+          </div>
+
+          <div class="fieldset-title">Income that keeps coming</div>
+
+          <div class="field-group">
+            <label for="income">Monthly income without your job</label>
+            <input type="number" id="income" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <p class="field-hint">Partner's contribution, side income, unemployment benefits, rental income</p>
+          </div>
+
+          <div class="fieldset-title">Your target</div>
+
+          <div class="field-group">
+            <label for="target">How many months of runway do you want?</label>
+            <select id="target">
+              <option value="3">3 months</option>
+              <option value="6" selected>6 months</option>
+              <option value="9">9 months</option>
+              <option value="12">12 months</option>
+            </select>
+            <p class="field-hint">Job searches often take 3–6 months, and longer for senior roles or in a slow market</p>
+          </div>
+        </form>
+
+        <aside class="result-card" aria-live="polite">
+          <div class="label">Your runway</div>
+          <div class="value" id="rw-months">—</div>
+          <div class="rw-date" id="rw-date">Fill in your numbers to see how long your money lasts.</div>
+
+          <div class="rw-meter" aria-hidden="true">
+            <div class="rw-meter-fill" id="rw-meter-fill"></div>
+            <div class="rw-meter-target" id="rw-meter-target"></div>
+          </div>
+          <div class="rw-meter-legend"><span>Today</span><span id="rw-meter-label">Target: 6 months</span></div>
+
+          <div class="breakdown">
+            <div class="breakdown-row"><span>Money available</span><strong id="rw-available">—</strong></div>
+            <div class="breakdown-row"><span>Monthly shortfall (normal spending)</span><strong id="rw-burn">—</strong></div>
+            <div class="breakdown-row"><span>Runway in lean mode (essentials only)</span><strong id="rw-lean">—</strong></div>
+            <div class="breakdown-row"><span>Every 100 you cut each month adds</span><strong id="rw-per100">—</strong></div>
+          </div>
+
+          <div class="result-note" id="rw-note">
+            Your runway is a starting point, not a verdict. The next step is a plan for stretching it.
+          </div>
+
+          <div class="recommend">
+            <div class="recommend-label">Turn this number into a plan</div>
+            <p class="recommend-text">
+              I'm building the full Runway System: the tracker I use for my own money, what to cut
+              first, and a 30-day plan for the first month after a job loss. Join the list to get it
+              first.
+            </p>
+            <a class="btn btn-primary btn-block" href="../index.html#join">Get the Runway System first →</a>
+            <a class="recommend-alt" href="../index.html#wealth-os">or track your budget in Wealth OS</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="muted">© <span id="year"></span> brian.invests</span>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com/brian.invests" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../index.html#wealth-os">Wealth OS</a></li>
+        <li><a href="../index.html#community">Community</a></li>
+        <li><a href="../index.html#join">Join the list</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/job-loss-runway-calculator.js" defer></script>
+</body>
+</html>
